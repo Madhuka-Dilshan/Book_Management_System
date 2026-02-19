@@ -1,0 +1,44 @@
+<div class="main-container">
+  <div class="login-card">
+
+    <div class="left-section">
+      <div class="logo">Book Management System</div>
+
+      <h1>Hello,<br />Welcome Back</h1>
+      <p class="subtitle">Hey, welcome back to your book paradise</p>
+
+      <form (ngSubmit)="signIn()">
+        <input type="email"
+               placeholder="bookmanagement@gmail.com"
+               class="input-field" />
+
+        <input type="password"
+               placeholder="••••••••••••"
+               class="input-field" />
+
+        <div class="options">
+          <label>
+            <input type="checkbox" checked />
+            Remember me
+          </label>
+          <a href="#">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="sign-btn">
+          Sign In
+        </button>
+      </form>
+
+      <p class="signup-text">
+        Don’t have an account?
+        <a href="#">Sign Up</a>
+      </p>
+    </div>
+
+    <div class="right-section">
+      <img src="login-illustration.jpg"
+           alt="login illustration" />
+    </div>
+
+  </div>
+</div>

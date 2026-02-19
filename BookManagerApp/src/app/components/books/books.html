@@ -1,0 +1,123 @@
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">Welcome</div>
+    <nav>
+      <a [class.active]="!isAdding" (click)="isAdding=false">Book List</a>
+      <a [class.active]="isAdding" (click)="addNewBook()">Add New</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main">
+
+    <header class="topbar">
+      <h2>{{ isAdding ? '' : 'Book Management System' }}</h2>
+    </header>
+
+    <!-- Add / Edit Form -->
+    <div *ngIf="isAdding" class="form-wrapper">
+      <div class="form-card">
+        <h3>{{ editingBook?.id === 0 ? 'Add New Book' : 'Edit Book' }}</h3>
+
+        <form (ngSubmit)="saveEdit()" #bookForm="ngForm">
+          <label>Title</label>
+          <input [(ngModel)]="editingBook!.title" name="title" placeholder="Enter Book Title" required />
+
+          <label>Author</label>
+          <input [(ngModel)]="editingBook!.author" name="author" placeholder="Enter Author" required />
+
+          <label>ISBN</label>
+          <input [(ngModel)]="editingBook!.isbn" name="isbn" placeholder="Enter ISBN" required />
+
+          <label>Publication Date</label>
+          <input [(ngModel)]="editingBook!.publicationDate" name="publicationDate" type="date" required />
+
+          <div class="form-actions">
+            <button type="submit" class="primary-btn">Save</button>
+            <button type="button" (click)="cancelEdit()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Book List -->
+    <div *ngIf="!isAdding" class="content-card">
+      <table *ngIf="books.length > 0">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>ISBN</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let book of books">
+
+            <!-- TITLE -->
+            <td>
+              <span *ngIf="editingId !== book.id">{{ book.title }}</span>
+              <input *ngIf="editingId === book.id"
+                     [(ngModel)]="editingBookInline!.title"
+                     name="title{{book.id}}"
+                     [ngModelOptions]="{standalone: true}" />
+            </td>
+
+            <!-- AUTHOR -->
+            <td>
+              <span *ngIf="editingId !== book.id">{{ book.author }}</span>
+              <input *ngIf="editingId === book.id"
+                     [(ngModel)]="editingBookInline!.author"
+                     name="author{{book.id}}"
+                     [ngModelOptions]="{standalone: true}" />
+            </td>
+
+            <!-- ISBN -->
+            <td>
+              <span *ngIf="editingId !== book.id">{{ book.isbn }}</span>
+              <input *ngIf="editingId === book.id"
+                     [(ngModel)]="editingBookInline!.isbn"
+                     name="isbn{{book.id}}"
+                     [ngModelOptions]="{standalone: true}" />
+            </td>
+
+            <!-- DATE -->
+            <td>
+              <span *ngIf="editingId !== book.id">{{ book.publicationDate }}</span>
+              <input *ngIf="editingId === book.id"
+                     type="date"
+                     [(ngModel)]="editingBookInline!.publicationDate"
+                     name="date{{book.id}}"
+                     [ngModelOptions]="{standalone: true}" />
+            </td>
+
+            <td><span class="badge approved">Available</span></td>
+
+            <td>
+              <!-- Edit -->
+              <button type="button" class="icon-btn" *ngIf="editingId !== book.id"
+                      (click)="startInlineEdit(book)">✏️</button>
+
+              <!-- Save -->
+              <button type="button" class="icon-btn" *ngIf="editingId === book.id"
+                      (click)="saveInline()">💾</button>
+
+              <!-- Delete -->
+              <button type="button" class="icon-btn delete"
+                      (click)="onDelete(book.id)">🗑</button>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+
+      <p *ngIf="books.length === 0" class="empty">No records found</p>
+    </div>
+
+  </div>
+</div>
